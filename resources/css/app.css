@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-navy-50: #f0f4f8;
+    --color-navy-100: #d9e2ec;
+    --color-navy-200: #bcccdc;
+    --color-navy-300: #9fb3c8;
+    --color-navy-400: #829ab1;
+    --color-navy-500: #627d98;
+    --color-navy-600: #486581;
+    --color-navy-700: #334e68;
+    --color-navy-800: #1e3a5f;
+    --color-navy-900: #102a43;
+    --color-navy-950: #0a1f33;
+
+    --color-fire: #DC2626;
+    --color-fire-dark: #b91c1c;
+    --color-fire-light: #f87171;
+
+    --color-accent: var(--color-navy-800);
+    --color-accent-content: var(--color-navy-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-navy-800);
+    }
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    body {
+        font-family: var(--font-sans);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+@keyframes kenburns {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(220, 38, 38, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.6); }
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-kenburns { animation: kenburns 20s ease-in-out infinite; }
+.animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+.animate-slideInLeft { animation: slideInLeft 0.8s ease-out forwards; }
+.animate-slideInRight { animation: slideInRight 0.8s ease-out forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+.bg-radial-circle {
+    background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1aa;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #52525b;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #71717a;
+}
+
+/* Firefox scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d8 transparent;
+}
+
+.dark * {
+    scrollbar-color: #52525b transparent;
+}
+
+/* Adapt page editor top bar when sidebar is collapsed */
+body:has([data-flux-sidebar][data-flux-sidebar-collapsed-desktop]) .page-editor-topbar {
+    left: 3.5rem;
+}
+
+/* Override for the starting state (sidebar expanded) */
+.page-editor-topbar {
+    transition: left 0.2s ease-in-out;
+}
+
+/* ===== Action Button Utilities ===== */
+.btn-action-primary {
+    @apply bg-fire text-white hover:bg-fire-dark shadow-sm;
+}
+
+.btn-action-success {
+    @apply !bg-emerald-600 !text-white hover:!bg-emerald-700 shadow-sm;
+}
+
+.btn-action-danger {
+    @apply !bg-red-600 !text-white hover:!bg-red-700 shadow-sm;
+}
+
+.btn-action-edit {
+    @apply !bg-navy-600 !text-white hover:!bg-navy-700 shadow-sm;
+}
+
+.btn-action-view {
+    @apply border border-zinc-300 text-zinc-700 hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800;
+}
+
+.btn-action-ghost {
+    @apply text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800;
+}
+
+/* ===== Custom Select ===== */
+.custom-select {
+    @apply relative;
+}
+
+.custom-select-trigger {
+    @apply flex items-center justify-between gap-2 w-full rounded-lg border bg-zinc-50 px-3 py-2 text-sm font-medium cursor-pointer transition
+           focus-within:border-fire focus-within:ring-1 focus-within:ring-fire
+           dark:border-zinc-600 dark:bg-zinc-800;
+}
+
+.custom-select-dropdown {
+    @apply absolute left-0 right-0 top-full mt-1 z-50 rounded-lg border bg-white py-1 shadow-lg
+           dark:border-zinc-600 dark:bg-zinc-800;
+}
+
+.custom-select-option {
+    @apply flex w-full items-center gap-2 px-3 py-2 text-sm text-left cursor-pointer transition
+           hover:bg-zinc-100 dark:hover:bg-zinc-700;
+}
+
+.custom-select-option[data-selected="true"] {
+    @apply bg-fire/10 text-fire font-medium;
+}
